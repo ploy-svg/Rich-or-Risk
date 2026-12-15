@@ -1,0 +1,206 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  padding: 20px 14px;
+  margin: 0;
+}
+
+.game-container {
+  background: #1e293b;
+  width: 100%;
+  max-width: 820px;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* หัวข้อ */
+.center-header { text-align: center; margin-bottom: 24px; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+h1 { margin: 0; font-size: 1.65rem; color: #fbbf24; }
+.subtitle { color: #cbd5e1; margin: 8px 0 0; font-size: 0.95rem; }
+.career-badge { color: #94a3b8; font-size: 0.85rem; }
+.turn-badge { background: #334155; padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.95rem; }
+
+/* แจ้งเตือนเศรษฐกิจ & ภารกิจ */
+.macro-alert {
+  background: #451a03;
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  padding: 9px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* หน้าเลือกอาชีพ */
+.career-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.career-card {
+  display: flex; flex-direction: column; text-align: left;
+  background: #0f172a; border: 1px solid #334155; border-top: 5px solid #fbbf24;
+  padding: 16px; border-radius: 12px; color: #f8fafc; cursor: pointer; transition: 0.2s;
+}
+.career-card:hover { transform: translateY(-3px); background: #162032; }
+.card-blue { border-top-color: #38bdf8; }
+.card-purple { border-top-color: #c084fc; }
+.card-orange { border-top-color: #fb923c; }
+.card-green { border-top-color: #4ade80; }
+.card-gold { border-top-color: #fbbf24; }
+.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.card-icon { font-size: 1.6rem; }
+.card-tag { font-size: 0.72rem; background: #1e293b; color: #cbd5e1; padding: 3px 9px; border-radius: 12px; }
+.career-card h3 { margin: 0 0 10px; font-size: 1.1rem; }
+.card-stats { background: #1e293b; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px; }
+.card-stats div { display: flex; justify-content: space-between; }
+.card-stats span { color: #94a3b8; }
+.card-perk { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; margin-top: auto; }
+
+/* หลอดเวลา */
+.time-section { background: #0f172a; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; border: 1px solid #334155; }
+.time-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+.travel-badge { font-size: 0.78rem; padding: 3px 10px; border-radius: 12px; background: #334155; color: #e2e8f0; }
+.travel-badge.has-car { background: #166534; color: #86efac; }
+.time-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.time-pip { height: 10px; border-radius: 5px; background: #334155; transition: 0.2s; }
+.time-pip.active { background: #38bdf8; }
+
+/* แจ้งเตือนเครียด */
+.stress-alert { background: #7f1d1d; border: 1px solid #ef4444; color: #fecaca; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; }
+
+/* สถานะ 6 ช่อง */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 550px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-box { background: #0f172a; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; }
+.stat-box .label { display: block; font-size: 0.76rem; color: #94a3b8; margin-bottom: 4px; }
+.val-big { font-size: 1.15rem; }
+.val-mid { font-size: 1rem; }
+.happy-box { border-color: #fbbf24; }
+
+/* การ์ดเหตุการณ์ */
+.event-card { background: #334155; border-left: 5px solid #fbbf24; padding: 14px 16px; border-radius: 10px; margin-bottom: 16px; }
+.event-card h2 { margin: 0 0 6px; font-size: 1.05rem; color: #fef08a; }
+.event-card p { margin: 0; font-size: 0.9rem; color: #f1f5f9; line-height: 1.5; }
+
+/* แถบแท็บสถานที่ (6 แท็บ) */
+.location-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
+@media (max-width: 640px) { .location-tabs { grid-template-columns: repeat(3, 1fr); } }
+.tab-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 4px; background: #0f172a; border: 1px solid #334155;
+  border-radius: 10px; color: #cbd5e1; cursor: pointer; transition: 0.15s;
+}
+.tab-btn:hover:not(:disabled) { border-color: #38bdf8; background: #162032; }
+.tab-btn.active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; font-weight: bold; }
+.tab-btn .tab-icon { font-size: 1.2rem; }
+.tab-btn .tab-name { font-size: 0.76rem; }
+.tab-btn .tab-cost { font-size: 0.68rem; opacity: 0.8; }
+
+/* กล่องกิจกรรม */
+.location-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.location-box h3 { margin: 0 0 12px; font-size: 1rem; color: #38bdf8; }
+.sub-section { background: #1e293b; padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+.sub-section:last-child { margin-bottom: 0; }
+.sub-title { font-size: 0.85rem; color: #fbbf24; font-weight: bold; margin: 0 0 10px; }
+
+/* ปุ่มเลือกกิจกรรม */
+.action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.choice-btn {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+  padding: 12px; color: #f8fafc; cursor: pointer; gap: 4px; transition: 0.15s;
+}
+.choice-btn:hover:not(:disabled) { border-color: #fbbf24; background: #26354d; }
+.choice-btn strong { font-size: 0.92rem; }
+.choice-btn span { font-size: 0.8rem; color: #cbd5e1; }
+.choice-btn small { font-size: 0.76rem; color: #94a3b8; }
+
+/* ปุ่มธนาคาร & กู้เงิน */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-row button {
+  flex: 1; min-width: 110px; padding: 9px 10px; border: none; border-radius: 8px;
+  font-size: 0.82rem; font-weight: bold; cursor: pointer; color: white; background: #334155;
+}
+.btn-row button:hover:not(:disabled) { filter: brightness(1.15); }
+.btn-borrow { background: #b45309 !important; }
+.btn-repay { background: #0f766e !important; }
+
+/* ตลาดหุ้น */
+.market-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.asset-card { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+.asset-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.9rem; }
+.mult-badge { font-size: 0.75rem; font-weight: bold; padding: 2px 7px; border-radius: 10px; background: #334155; }
+.mult-up { background: #166534; color: #86efac; }
+.mult-down { background: #991b1b; color: #fca5a5; }
+.asset-price { font-size: 1.15rem; font-weight: bold; margin-bottom: 4px; }
+.asset-own { font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px; }
+.trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.trade-grid button { padding: 6px; font-size: 0.78rem; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; }
+.btn-buy { background: #2563eb; }
+.btn-sell { background: #dc2626; }
+
+/* แถบสรุปบิล */
+.bill-bar { background: #0f172a; border: 1px dashed #475569; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.6; }
+.bill-bar strong { color: #f87171; }
+
+/* กล่องสรุปเส้นทางชีวิตตอนจบเกม */
+.life-summary {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.life-summary h3 { margin: 0 0 12px 0; color: #fbbf24; font-size: 1.05rem; }
+.timeline-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 8px;
+  max-height: 280px; overflow-y: auto;
+}
+.timeline-list li {
+  background: #1e293b; padding: 8px 12px; border-radius: 8px;
+  border-left: 3px solid #38bdf8; font-size: 0.85rem; color: #e2e8f0; line-height: 1.45;
+}
+.timeline-age { color: #fbbf24; font-weight: bold; margin-right: 6px; }
+
+/* หน้าต่างป๊อปอัปการ์ดวัดใจ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+  display: flex; justify-content: center; align-items: center; padding: 16px; z-index: 999;
+}
+.modal-card {
+  background: #1e293b; border: 2px solid #fbbf24; border-radius: 16px;
+  max-width: 480px; width: 100%; padding: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+}
+.modal-tag {
+  display: inline-block; background: #fbbf24; color: #0f172a;
+  font-size: 0.78rem; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-bottom: 10px;
+}
+.modal-card h2 { margin: 0 0 10px; font-size: 1.25rem; color: #ffffff; }
+.modal-card p { margin: 0 0 18px; color: #cbd5e1; line-height: 1.55; font-size: 0.95rem; }
+.modal-choices { display: flex; flex-direction: column; gap: 10px; }
+.modal-btn {
+  padding: 13px 16px; border: none; border-radius: 10px; font-size: 0.92rem;
+  font-weight: bold; cursor: pointer; text-align: left; color: white; transition: 0.15s;
+}
+.btn-opt-a { background: #2563eb; }
+.btn-opt-b { background: #475569; }
+.modal-btn:hover { filter: brightness(1.15); }
+
+/* ปุ่มจบช่วงวัย */
+.btn-primary {
+  width: 100%; padding: 13px; border: none; border-radius: 10px;
+  font-size: 1rem; font-weight: bold; cursor: pointer; background: #f59e0b; color: #0f172a;
+}
+.btn-primary:hover { filter: brightness(1.1); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.text-red { color: #f87171 !important; }
+.text-green { color: #4ade80 !important; }
+.hidden { display: none !important; }

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rich or Risk - Life Journey (22 - 60 ปี)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+
+    <!-- หน้าจอที่ 1: เลือกการ์ดอาชีพ (12 อาชีพ) -->
+    <div id="career-screen">
+      <header class="center-header">
+        <h1>Rich or Risk</h1>
+        <p class="subtitle">เลือกอาชีพตั้งต้นในวัย 22 ปี จากทั้งหมด 12 อาชีพ บริหารชีวิต การเงิน และความสุขไปจนถึงวัยเกษียณ 60 ปี</p>
+      </header>
+
+      <div class="career-grid">
+        <button class="career-card card-blue" onclick="selectCareer('office')">
+          <div class="card-top"><span class="card-icon">💼</span><span class="card-tag">สายสมดุล</span></div>
+          <h3>พนักงานออฟฟิศ</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>15,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>22,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-12,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ รับโบนัสพิเศษตอนอายุ 32, 44 และ 56 ปี (+15,000 ฿)</div>
+        </button>
+
+        <button class="career-card card-purple" onclick="selectCareer('freelance')">
+          <div class="card-top"><span class="card-icon">💻</span><span class="card-tag">สายลุ้น</span></div>
+          <h3>ฟรีแลนซ์</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>25,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>10k - 40k ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-10,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">⚠️ ไม่มีโบนัส และหากป่วยช่วงวัยถัดไปจะรับงานไม่ได้</div>
+        </button>
+
+        <button class="career-card card-orange" onclick="selectCareer('cafe')">
+          <div class="card-top"><span class="card-icon">🏪</span><span class="card-tag">กำไรสูง-เสี่ยงหนัก</span></div>
+          <h3>เจ้าของคาเฟ่</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>10,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>38,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-20,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">⚠️ หากไฟไหม้โดยไม่มีประกัน เสียหายหนัก -35,000 ฿</div>
+        </button>
+
+        <button class="career-card card-green" onclick="selectCareer('engineer')">
+          <div class="card-top"><span class="card-icon">⚙️</span><span class="card-tag">สายลงทุน</span></div>
+          <h3>วิศวกร / สายไอที</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>20,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>32,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-18,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ขายสินทรัพย์ลงทุนได้โบนัสเพิ่ม +10%</div>
+        </button>
+
+        <button class="career-card card-gold" onclick="selectCareer('sales')">
+          <div class="card-top"><span class="card-icon">📈</span><span class="card-tag">สายคอมมิชชัน</span></div>
+          <h3>พนักงานขาย (Sales)</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>12,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>15k - 40k ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-11,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ตลาดขาขึ้น การันตีค่าคอมฯ สูงสุด (รับเต็ม 40,000 ฿)</div>
+        </button>
+
+        <button class="career-card card-blue" onclick="selectCareer('gov')">
+          <div class="card-top"><span class="card-icon">🏛️</span><span class="card-tag">สายมั่นคง</span></div>
+          <h3>ข้าราชการ</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>15,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>18,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-10,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ รักษาพยาบาลฟรี 100% + บำเหน็จเกษียณ +80,000 ฿</div>
+        </button>
+
+        <button class="career-card card-orange" onclick="selectCareer('doctor')">
+          <div class="card-top"><span class="card-icon">🩺</span><span class="card-tag">รายได้สูง-งานหนัก</span></div>
+          <h3>แพทย์</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>10,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>50,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-22,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ค่ารักษาฟรี 50% | ⚠️ เข้าเวรหนัก ทำงานความสุข -30</div>
+        </button>
+
+        <button class="career-card card-green" onclick="selectCareer('programmer')">
+          <div class="card-top"><span class="card-icon">👨‍💻</span><span class="card-tag">สาย WFH</span></div>
+          <h3>โปรแกรมเมอร์</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>25,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>35,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-16,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ไปที่ทำงานฟรี (0 เวลา) + ทำ OT/จ๊อบนอกได้ +5,500 ฿</div>
+        </button>
+
+        <button class="career-card card-purple" onclick="selectCareer('creator')">
+          <div class="card-top"><span class="card-icon">🎬</span><span class="card-tag">สายไวรัล</span></div>
+          <h3>คอนเทนต์ครีเอเตอร์</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>18,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>5k - 55k ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-13,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ความสุข ≥ 80 การันตีรายได้ขั้นต่ำ 25,000 ฿ (สวิงแรง)</div>
+        </button>
+
+        <button class="career-card card-gold" onclick="selectCareer('investor')">
+          <div class="card-top"><span class="card-icon">📊</span><span class="card-tag">สายพอร์ต</span></div>
+          <h3>นักลงทุนอิสระ</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>500,000 ฿</strong></div>
+            <div><span>รายได้ประจำ</span><strong>0 ฿ (ไม่ทำงาน)</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-12,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ไม่โดนไล่ออก ขายหุ้นฟรี 0% + ปันผลเพิ่ม +2%</div>
+        </button>
+
+        <button class="career-card card-green" onclick="selectCareer('farmer')">
+          <div class="card-top"><span class="card-icon">🌾</span><span class="card-tag">สายประหยัด</span></div>
+          <h3>เกษตรกร</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>20,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>15k - 35k ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-7,500 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ ค่าครองชีพถูกสุด | ⚠️ เจอพายุ รายได้รอบหน้าลดครึ่ง</div>
+        </button>
+
+        <button class="career-card card-blue" onclick="selectCareer('police')">
+          <div class="card-top"><span class="card-icon">👮</span><span class="card-tag">สายสวัสดิการ</span></div>
+          <h3>ตำรวจ / ทหาร</h3>
+          <div class="card-stats">
+            <div><span>เงินตั้งต้น</span><strong>15,000 ฿</strong></div>
+            <div><span>รายได้/ช่วงวัย</span><strong>20,000 ฿</strong></div>
+            <div><span>รายจ่าย/ช่วงวัย</span><strong class="text-red">-8,000 ฿</strong></div>
+          </div>
+          <div class="card-perk">✨ บ้านพักสวัสดิการ + ค่ารักษาฟรี 50% + ลุ้นเบี้ยเลี้ยง +6,000 ฿</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- หน้าจอที่ 2: ตัวเกมหลัก -->
+    <div id="game-screen" class="hidden">
+      <header class="top-bar">
+        <div>
+          <h1>Rich or Risk</h1>
+          <span id="career-badge" class="career-badge">อาชีพ: -</span>
+        </div>
+        <div class="turn-badge">อายุ <span id="age-display">22</span> ปี <small style="opacity:0.75;">(<span id="turn">1</span>/20)</small></div>
+      </header>
+
+      <div id="macro-alert" class="macro-alert hidden"></div>
+
+      <section class="time-section">
+        <div class="time-header">
+          <span>⚡ เวลาคงเหลือช่วงวัยนี้: <strong id="time-text">5 / 5</strong> หลอด</span>
+          <span id="travel-badge" class="travel-badge">🚶 เดินทาง: -1 หลอด</span>
+        </div>
+        <div class="time-bars" id="time-bars"></div>
+      </section>
+
+      <div id="stress-alert" class="stress-alert hidden">
+        ⚠️ <strong>ภาวะเครียด (ความสุขต่ำกว่า 40)!</strong> ไม่สามารถทำงานหรือทำ OT ได้ กรุณาพักผ่อนหรือเติมความสุขก่อน
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-box">
+          <span class="label">💵 เงินสด</span>
+          <strong id="cash" class="val-big">0</strong> <small>฿</small>
+        </div>
+        <div class="stat-box">
+          <span class="label">🏦 เงินออม (ดอก 2%)</span>
+          <strong id="savings" class="val-big">0</strong> <small>฿</small>
+        </div>
+        <div class="stat-box">
+          <span class="label">📈 พอร์ตลงทุนรวม</span>
+          <strong id="investment" class="val-big">0</strong> <small>฿</small>
+        </div>
+        <div class="stat-box">
+          <span class="label">💳 หนี้สิน (ล้มละลาย >150k)</span>
+          <strong id="debt" class="val-big text-red">0</strong> <small>฿</small>
+        </div>
+        <div class="stat-box happy-box">
+          <span class="label">😊 ความสุข</span>
+          <strong id="happiness" class="val-big">60</strong> <small>/ 100</small>
+        </div>
+        <div class="stat-box">
+          <span class="label">❤️ ความรัก</span>
+          <strong id="rel-status" class="val-mid">โสด</strong>
+        </div>
+      </section>
+
+      <section class="event-card" id="event-card">
+        <h2 id="event-title">เริ่มต้นชีวิตวัยทำงาน!</h2>
+        <p id="event-desc"></p>
+      </section>
+
+      <section id="life-summary" class="life-summary hidden"></section>
+
+      <div id="gameplay-panels">
+        <nav class="location-tabs" id="map-nav"></nav>
+        <section class="location-box" id="location-panel"></section>
+        <section class="bill-bar" id="bill-summary"></section>
+        <button class="btn-primary" onclick="nextTurn()">⏳ ก้าวสู่วัยถัดไป (+2 ปี) & จ่ายบิล + จั่วเหตุการณ์</button>
+      </div>
+
+      <button id="btn-restart" class="btn-primary hidden" onclick="restartGame()">เล่นใหม่อีกครั้ง (เปลี่ยนอาชีพ)</button>
+    </div>
+
+  </div>
+
+  <!-- หน้าต่างป๊อปอัป: การ์ดวัดใจ & เนื้อเรื่อง -->
+  <div id="dilemma-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <span class="modal-tag">⚖️ ทางเลือกประจำช่วงวัย</span>
+      <h2 id="dilemma-title">หัวข้อ</h2>
+      <p id="dilemma-desc">รายละเอียด</p>
+      <div class="modal-choices">
+        <button class="modal-btn btn-opt-a" id="btn-dilemma-a" onclick="resolveDilemma('A')">ตัวเลือก A</button>
+        <button class="modal-btn btn-opt-b" id="btn-dilemma-b" onclick="resolveDilemma('B')">ตัวเลือก B</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
